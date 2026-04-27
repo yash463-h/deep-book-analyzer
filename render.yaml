@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: deep-book-analyzer
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeployTrigger: commit
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_MODEL
+        value: demo-analyst-v1
+      - key: AI_MODE
+        value: demo
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: ./data
+      - key: PORT
+        value: 10000

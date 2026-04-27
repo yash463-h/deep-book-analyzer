@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Book Analyzer</title>
+    <meta
+      name="description"
+      content="A premium AI workspace for deep literary analysis, personal reading vaults, and export-ready insights."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="ambient ambient-three"></div>
+
+      <header class="topbar">
+        <div class="brand-cluster">
+          <div class="brand-mark">DB</div>
+          <div>
+            <p class="eyebrow">AI Reading Atelier</p>
+            <h1 class="brand-title">Deep Book Analyzer</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="pill-stat">
+            <span class="pill-label">Workspace</span>
+            <strong>Literary Intelligence</strong>
+          </div>
+          <div id="user-chip" class="user-chip user-chip-guest">
+            <span id="user-chip-text">Guest mode</span>
+          </div>
+          <button id="open-auth-button" class="ghost-button" type="button">Sign In</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero-card glass-card">
+          <div class="hero-copy">
+            <p class="eyebrow">Deep-Dive Narrative Analysis</p>
+            <h2>Turn any book into an emotional, intellectual, and cultural map.</h2>
+            <p class="hero-text">
+              Generate premium long-form analysis, build a personal reading vault, export polished
+              insight packs, and revisit the books that keep following you after the final page.
+            </p>
+          </div>
+
+          <div class="feature-ribbon">
+            <div class="feature-metric">
+              <span>01</span>
+              <p>Soul of the Book</p>
+            </div>
+            <div class="feature-metric">
+              <span>02</span>
+              <p>The Architect</p>
+            </div>
+            <div class="feature-metric">
+              <span>03</span>
+              <p>The Pulse</p>
+            </div>
+          </div>
+
+          <div class="example-strip">
+            <span class="strip-label">Example prompts</span>
+            <div class="example-buttons">
+              <button class="example-button" data-book="Rose Madder - Stephen King" type="button">
+                Rose Madder
+              </button>
+              <button
+                class="example-button"
+                data-book="The Brothers Karamazov - Fyodor Dostoevsky"
+                type="button"
+              >
+                The Brothers Karamazov
+              </button>
+              <button class="example-button" data-book="Beloved - Toni Morrison" type="button">
+                Beloved
+              </button>
+              <button class="example-button" data-book="Sapiens - Yuval Noah Harari" type="button">
+                Sapiens
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="glass-card account-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Profile</p>
+                <h3>Your Reading Vault</h3>
+              </div>
+              <span id="history-count-badge" class="mini-badge">0 saved</span>
+            </div>
+
+            <div id="guest-panel" class="account-panel">
+              <p class="sidebar-copy">
+                Create an account to save analyses, revisit your archive, and export entries later.
+              </p>
+              <div class="inline-actions">
+                <button id="register-button" class="primary-button" type="button">Create Account</button>
+                <button id="login-button" class="ghost-button ghost-button-light" type="button">
+                  Log In
+                </button>
+              </div>
+            </div>
+
+            <div id="member-panel" class="account-panel hidden">
+              <div class="member-identity">
+                <div class="member-avatar" id="member-avatar">DB</div>
+                <div>
+                  <p id="member-name" class="member-name">Reader</p>
+                  <p id="member-email" class="member-email">reader@example.com</p>
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button id="refresh-history-button" class="ghost-button ghost-button-light" type="button">
+                  Refresh Vault
+                </button>
+                <button id="logout-button" class="ghost-button" type="button">Log Out</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass-card history-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Saved History</p>
+                <h3>Recent Analyses</h3>
+              </div>
+            </div>
+
+            <div id="history-empty" class="history-empty">
+              Sign in to start building a searchable archive of your book analyses.
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </aside>
+
+        <section class="workspace-card glass-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Analysis Studio</p>
+              <h3>Request a deep-dive</h3>
+            </div>
+            <span id="save-status-badge" class="mini-badge mini-badge-muted">Guest session</span>
+          </div>
+
+          <form id="analyzer-form" class="analyzer-form">
+            <label class="input-label" for="book-input">Book title or title + author</label>
+            <div class="input-stack">
+              <input
+                id="book-input"
+                name="book"
+                type="text"
+                placeholder="Example: The Picture of Dorian Gray - Oscar Wilde"
+                autocomplete="off"
+              />
+              <button id="analyze-button" class="primary-button analyze-button" type="submit">
+                Analyze Book
+              </button>
+            </div>
+          </form>
+
+          <div class="utility-bar">
+            <div class="utility-copy">
+              <p>Current output can be exported as Markdown, JSON, or plain text.</p>
+            </div>
+            <div class="export-actions">
+              <button id="export-md-button" class="ghost-button ghost-button-light" type="button" disabled>
+                Export MD
+              </button>
+              <button id="export-json-button" class="ghost-button ghost-button-light" type="button" disabled>
+                Export JSON
+              </button>
+              <button id="export-txt-button" class="ghost-button ghost-button-light" type="button" disabled>
+                Export TXT
+              </button>
+            </div>
+          </div>
+
+          <p class="helper-text">
+            Best results come from including both the title and the author.
+          </p>
+          <p id="error-message" class="error-message" aria-live="polite"></p>
+
+          <div id="loading-state" class="loading-state hidden" aria-live="polite">
+            <div class="loader-ring"></div>
+            <div>
+              <p class="loading-title">Generating deep-dive analysis</p>
+              <p class="loading-text">
+                Tracing the book's emotional logic, authorial architecture, and public afterlife.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-card glass-card">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Structured Output</p>
+              <h2 id="result-title">Awaiting your next book</h2>
+            </div>
+            <div class="result-meta-stack">
+              <p id="result-meta" class="result-meta">The analysis will appear here.</p>
+              <p id="result-submeta" class="result-submeta">Sign in to save every entry automatically.</p>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <article class="analysis-panel">
+              <div class="section-head">
+                <span>Section 1</span>
+                <h3>Soul of the Book</h3>
+              </div>
+              <div id="soul-content" class="analysis-content placeholder-content">
+                The book's content, emotional charge, and human impact will appear here.
+              </div>
+            </article>
+
+            <article class="analysis-panel">
+              <div class="section-head">
+                <span>Section 2</span>
+                <h3>The Architect</h3>
+              </div>
+              <div id="architect-content" class="analysis-content placeholder-content">
+                The author's biographical and philosophical fingerprint will appear here.
+              </div>
+            </article>
+
+            <article class="analysis-panel">
+              <div class="section-head">
+                <span>Section 3</span>
+                <h3>The Pulse</h3>
+              </div>
+              <div id="pulse-content" class="analysis-content placeholder-content">
+                The social proof, public discourse, and tensions around the work will appear here.
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-panel">
+        <button class="modal-close" data-close-modal="true" type="button" aria-label="Close modal">
+          ×
+        </button>
+        <p id="auth-kicker" class="eyebrow">Account Access</p>
+        <h2 id="auth-title">Create your reading vault</h2>
+        <p id="auth-subtitle" class="modal-copy">
+          Save analyses to a private archive and export them when you need them.
+        </p>
+
+        <form id="auth-form" class="auth-form">
+          <div id="name-field-group">
+            <label class="input-label" for="auth-name">Name</label>
+            <input id="auth-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
+          </div>
+
+          <div>
+            <label class="input-label" for="auth-email">Email</label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div>
+            <label class="input-label" for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              placeholder="At least 6 characters"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <p id="auth-error-message" class="error-message" aria-live="polite"></p>
+
+          <button id="auth-submit-button" class="primary-button full-width-button" type="submit">
+            Create Account
+          </button>
+        </form>
+
+        <button id="auth-toggle-button" class="text-button" type="button">
+          Already have an account? Log in
+        </button>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
